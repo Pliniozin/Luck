@@ -1,0 +1,24 @@
+{
+  "name": "luck-fichas",
+  "version": "1.0.0",
+  "description": "Luck - fichas de RPG",
+  "main": "electron/main.js",
+  "author": "Pliniozin",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable nsis --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.pliniozin.luck",
+    "productName": "Luck",
+    "files": ["electron/**/*", "www/**/*", "package.json"],
+    "icon": "build/icon.png",
+    "win": { "target": ["portable", "nsis"], "artifactName": "Luck-${version}-${arch}.${ext}" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}
