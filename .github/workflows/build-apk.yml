@@ -23,6 +23,35 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
+      - name: Trocar ícone do app
+        run: |
+          pip install pillow
+          python3 - android/app/src/main/res <<'PY'
+          from PIL import Image, ImageDraw
+          import sys
+          res = sys.argv[1]
+          src = Image.open("build/icon.png").convert("RGBA")
+          legacy = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}
+          fore = {"mdpi": 108, "hdpi": 162, "xhdpi": 216, "xxhdpi": 324, "xxxhdpi": 432}
+          for d, n in legacy.items():
+              base = src.resize((n, n), Image.LANCZOS)
+              base.save(f"{res}/mipmap-{d}/ic_launcher.png")
+              mask = Image.new("L", (n * 4, n * 4), 0)
+              ImageDraw.Draw(mask).ellipse((0, 0, n * 4 - 1, n * 4 - 1), fill=255)
+              mask = mask.resize((n, n), Image.LANCZOS)
+              rnd = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+              rnd.paste(base, (0, 0), mask)
+              rnd.save(f"{res}/mipmap-{d}/ic_launcher_round.png")
+          for d, n in fore.items():
+              canvas = Image.new("RGBA", (n, n), (0, 0, 0, 255))
+              k = int(n * 0.9)
+              logo = src.resize((k, k), Image.LANCZOS)
+              canvas.paste(logo, ((n - k) // 2, (n - k) // 2), logo)
+              canvas.save(f"{res}/mipmap-{d}/ic_launcher_foreground.png")
+          open(f"{res}/values/ic_launcher_background.xml", "w").write(
+              '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#000000</color>\n</resources>\n')
+          print("icones gerados")
+          PY
       - name: Compilar APK
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
