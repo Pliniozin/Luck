@@ -161,8 +161,8 @@ h2{border-bottom:1px solid var(--bd);padding-bottom:6px;gap:6px}h2:after{display
 @keyframes flk{0%{opacity:0;filter:blur(10px);transform:translateY(14px) scale(1.06)}12%{opacity:.9}16%{opacity:0}24%{opacity:1}30%{opacity:.15}38%{opacity:1;filter:blur(0)}52%{opacity:.6}58%,100%{opacity:1;transform:none}}
 @keyframes beat{0%,100%{transform:scale(1)}6%{transform:scale(1.05)}14%{transform:scale(1)}20%{transform:scale(1.035)}28%{transform:scale(1)}}
 #lg:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,#0000 20%,#000 92%);animation:vig 6s ease-in-out infinite}
-#lg:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#00000040 2px 3px);animation:scan 10s linear infinite;opacity:.7}
-@keyframes vig{50%{opacity:.55}}@keyframes scan{to{background-position:0 60px}}
+#lg:after{content:"";position:absolute;left:0;right:0;top:-60px;bottom:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#00000040 2px 3px);animation:scan 10s linear infinite;opacity:.7;will-change:transform}
+@keyframes vig{50%{opacity:.55}}@keyframes scan{to{transform:translateY(60px)}}
 body{font-family:var(--ff,"Courier New",ui-monospace,monospace);font-size:calc(15px*var(--fz,1))}
 #trl{display:grid;gap:6px;margin-bottom:8px}
 .trk{text-align:left;background:var(--bg);border:1px solid var(--bd);padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;transition:.15s}
@@ -194,8 +194,8 @@ body{font-family:var(--ff,"Courier New",ui-monospace,monospace);font-size:calc(1
 .spx:before,.spx:after,.cn{content:"";position:absolute;width:28px;height:28px;border:2px solid var(--ac);pointer-events:none;box-shadow:0 0 10px var(--ac)}
 .spx:before{top:-9px;left:-9px;border-right:0;border-bottom:0}.spx:after{bottom:-9px;right:-9px;border-left:0;border-top:0}
 .cn.a{top:-9px;right:-9px;border-left:0;border-bottom:0}.cn.b{bottom:-9px;left:-9px;border-right:0;border-top:0}
-.sh{position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 42%,var(--a2) 50%,transparent 58%) 150% 0/250% 100% no-repeat;animation:shm 7s ease-in-out infinite;opacity:.45}
-@keyframes shm{to{background-position:-50% 0}}
+.sh{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.45}.sh:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 42%,var(--a2) 50%,transparent 58%);transform:translateX(-100%);animation:shm 7s ease-in-out infinite;will-change:transform}
+@keyframes shm{to{transform:translateX(100%)}}
 .spt{display:flex;align-items:center;gap:14px;margin-bottom:18px;position:relative}
 .spt:before,.spt:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--ac))}.spt:after{transform:scaleX(-1)}
 .spt b{color:var(--ac);font-size:20px;text-shadow:0 0 12px var(--ac)}
@@ -301,10 +301,13 @@ html.sbg .spx textarea.f{background:#0009}
 .pvr span{color:#aaa;letter-spacing:.15em;text-transform:uppercase;font-size:10px}.pvr b{display:flex;align-items:center;gap:8px;text-align:right}
 .pvt{display:inline-block;width:26px;height:34px;background:center/cover;border:1px solid #fff}
 #pvx{position:absolute;top:10px;right:10px;z-index:2;background:#000a;border:1px solid #fff;color:#fff;width:34px;height:34px;cursor:pointer}#pvx:hover{background:#fff;color:#000}
+@media (pointer:coarse),(max-width:700px){@keyframes in{to{opacity:1;transform:none;}}@keyframes fresh{0%{clip-path:circle(0% at 50% 15%);opacity:0;transform:scale(.94);}50%{opacity:1}100%{clip-path:circle(150% at 50% 15%);transform:none;}}@keyframes shine{0%,100%{text-shadow:none}40%{text-shadow:0 0 12px var(--fg),0 0 36px var(--fg)}}@keyframes flk{0%{opacity:0;transform:translateY(14px) scale(1.06)}12%{opacity:.9}16%{opacity:0}24%{opacity:1}30%{opacity:.15}38%{opacity:1;}52%{opacity:.6}58%,100%{opacity:1;transform:none}}@keyframes svboot{0%{opacity:0;}6%{opacity:1;}25%{}100%{opacity:1;}}@keyframes rise2{0%{opacity:0;transform:translateY(40px) scale(.94);}60%{opacity:1}100%{opacity:1;transform:none;}}@keyframes ttl{0%{opacity:0;letter-spacing:.9em;}60%{opacity:1;}100%{letter-spacing:.22em;}}}
+#svp i{font-style:normal}
+#lg.ses .lgt,#lg.ses .ew,#lg.ses #pw,#lg.ses #nm,#lg.ses #fg{display:none}#oc{display:none;background:none;border:0;color:var(--mut);cursor:pointer;font-size:12px;text-decoration:underline;margin-top:6px}#lg.ses #oc{display:inline-block}
 </style>
 </head>
 <body>
-<div id="lg"><div class="lgc"><div class="logo bl lgl"></div><h1 class="lgn"><span class="bn">Luck</span><small class="lgsub">Fichas</small></h1><div class="lgt"><button class="on" data-m="in">Entrar</button><button data-m="up">Criar conta</button></div><div class="ew"><input id="em" class="f" type="email" placeholder="seu@email.com" autocomplete="email"><button id="leye" type="button"></button></div><input id="pw" class="f" type="password" placeholder="Senha (mín. 6 caracteres)" autocomplete="current-password"><input id="nm" class="f" maxlength="24" placeholder="Como devemos te chamar? (nome ou apelido)" hidden><button id="go">Entrar</button><p id="er"></p><small>Sua conta e suas fichas ficam salvas na nuvem e abrem em qualquer aparelho.</small></div></div>
+<div id="lg"><div class="lgc"><div class="logo bl lgl"></div><h1 class="lgn"><span class="bn">Luck</span><small class="lgsub">Fichas</small></h1><div class="lgt"><button class="on" data-m="in">Entrar</button><button data-m="up">Criar conta</button></div><div class="ew"><input id="em" class="f" type="email" placeholder="seu@email.com" autocomplete="email"><button id="leye" type="button"></button></div><input id="pw" class="f" type="password" placeholder="Senha (mín. 6 caracteres)" autocomplete="current-password"><input id="nm" class="f" maxlength="24" placeholder="Como devemos te chamar? (nome ou apelido)" hidden><button id="go">Entrar</button><button id="oc" type="button">Usar outra conta</button><button id="fg" type="button" style="background:none;border:0;color:var(--mut);cursor:pointer;font-size:12px;text-decoration:underline;margin-top:6px">Esqueci a senha</button><p id="er"></p><small>Sua conta e suas fichas ficam salvas na nuvem e abrem em qualquer aparelho.</small></div></div>
 <div id="intro"><div class="logo lg"></div><h1><span style="animation-delay:2s">L</span><span style="animation-delay:2.4s">u</span><span style="animation-delay:2.8s">c</span><span style="animation-delay:3.2s">k</span></h1><p>Soy_Plinio</p><small>toque para entrar</small></div>
 
 <aside id="side">
@@ -326,6 +329,7 @@ html.sbg .spx textarea.f{background:#0009}
 <div id="chf" hidden><input class="f" id="ne" type="email" placeholder="novo@email.com"><button class="opt" id="chs"><span>Salvar novo email</span><i>✓</i></button><p id="cher"></p></div>
 <h3>Áudio</h3><button class="opt" id="trb"><span>♫ Trocar música</span><i>›</i></button><div id="trl" hidden></div><button class="opt" id="mu"></button><label class="vl"><span>Volume da música</span><input type="range" id="vm" min="0" max="100"></label><button class="opt" id="sx"></button><label class="vl"><span>Volume dos sons</span><input type="range" id="vs" min="0" max="100"></label>
 <h3>Aparência</h3><button class="opt" id="th">◐ tema</button><button class="opt" id="bgb"><span>▦ Trocar plano de fundo</span><i>›</i></button><div id="bgp" hidden></div><button class="opt" id="lkb"><span>◐ Cores e fonte</span><i>›</i></button><div id="lkp" hidden><div class="lkh">Paletas</div><div id="pls"></div><div class="lkh">Fonte</div><div id="fls"></div><label class="vl"><span>Tamanho da letra</span><input type="range" id="fzr" min="85" max="130" value="100"></label><button class="opt" id="lkr"><span>Restaurar preto e branco</span><i>↺</i></button></div><button class="opt" id="spb"><span>✦ Cor da caixa especial</span><i>›</i></button><div id="spp" hidden><p id="sph">Vale para a ficha que estiver aberta.</p><div class="spc" id="spsw"></div></div><button class="opt" id="sbb"><span>▦ Fundo da habilidade especial</span><i>›</i></button><div id="sbp" hidden><p id="sph2">Vale para a ficha aberta. As cores do fundo acompanham a cor escolhida acima.</p><div id="sbg"></div></div>
+<button class="opt" id="svp"><span>✓ Salvar personalização</span><i>☁</i></button>
 <h3>Sessão</h3><button class="opt" id="out"><span>↩ Sair da conta</span><i>›</i></button><button class="opt" id="dla"><span>✕ Excluir conta</span><i>›</i></button><div id="dlf" hidden><p>Isso apaga a conta, o perfil e todas as fichas deste email, em todos os aparelhos. Não dá para desfazer.</p><input class="f" id="dle" type="email" placeholder="Digite seu email para confirmar"><button class="opt dg" id="dls"><span>Excluir para sempre</span><i>✕</i></button><p id="dler"></p></div></div></aside>
 <div id="cr"><div class="crb"><b>Ajustar foto</b><div class="crw"><canvas id="cv" width="280" height="280"></canvas></div><small class="ct">Arraste a foto para posicionar e use o zoom.</small><label class="vl"><span>Zoom</span><input type="range" id="cz" min="100" max="400" value="100"></label><div class="cra"><button class="opt" id="crx"><span>Cancelar</span></button><button class="opt" id="crs"><span>Salvar</span><i>✓</i></button></div></div></div>
 <div id="sv"><div class="fg"></div><button id="svx" title="Fechar">✕</button><div class="svw" id="svw"></div></div>
@@ -356,6 +360,13 @@ try{const{error}=await sb.from("luck_data").upsert({user_id:sbUid,fichas:D,profi
 catch(e){dirty=true;toast("Sem conexão: vamos salvar na nuvem quando voltar")}pushing=false}
 window.addEventListener("online",()=>{if(dirty)cloudPush()});
 window.addEventListener("pagehide",()=>{if(dirty)doPush()});
+
+function liveSet(st){if(st.look!=null){try{const L=JSON.parse(st.look)||{};pal=L.pal||null;ff=L.ff||0;fz=L.fz||1}catch(e){}}
+if(st.trk!=null)trk=+st.trk||0;
+if(st.vm!=null){mvol=+st.vm/100;$("#vm").value=st.vm}
+if(st.vs!=null){svol=+st.vs/100;$("#vs").value=st.vs;if(SG)SG.gain.value=svol}
+applyLook();try{syncLook()}catch(e){}try{drawTr()}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&dirty)doPush();else if(!document.hidden&&AC&&AC.state!=="running")AC.resume().catch(()=>{})});
 const trErr=e=>{const m=(e&&e.message||"").toLowerCase();
 if(m.includes("invalid login"))return"Email ou senha incorretos.";
 if(m.includes("already registered")||m.includes("already been registered"))return"Esse email já tem conta. Toque em “Entrar”.";
@@ -474,10 +485,16 @@ $("#ed").onclick=e=>{
 };
 $("#lb").onclick=()=>$("#lb").classList.remove("on","col");
 $("#th").onclick=()=>{const d=document.documentElement,l=getComputedStyle(d).getPropertyValue("--bg").trim()==="#000";d.dataset.theme=l?"light":"dark"};
+let MOB=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(window.matchMedia&&matchMedia("(pointer:coarse)").matches);
 let AC,MG,FX,SG,musicOn=true,sxOn=true,mvol=.9,svol=.5,mt=[],started=false;
 try{musicOn=localStorage.getItem("nuke_mu")!=="0"}catch(e){}
 $("#mu").textContent=musicOn?"♪ música":"♪ mudo";
-function ac(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=0;const d=AC.createDelay(2),fb=AC.createGain(),lp=AC.createBiquadFilter();d.delayTime.value=.55;fb.gain.value=.4;lp.frequency.value=1800;d.connect(lp);lp.connect(fb);fb.connect(d);FX=AC.createGain();FX.connect(MG);FX.connect(d);d.connect(MG);MG.connect(AC.destination);SG=AC.createGain();SG.gain.value=svol;SG.connect(AC.destination)}AC.resume();return AC}
+
+/* graves "virtuais": alto-falante de celular não toca abaixo de ~200 Hz, então geramos harmônicos que o ouvido completa */
+function vbass(){const ws=AC.createWaveShaper(),k=new Float32Array(2048);for(let i=0;i<2048;i++){const x=i/1024-1;k[i]=Math.tanh(x*VBD)}ws.curve=k;ws.oversample="2x";const hp=AC.createBiquadFilter();hp.type="highpass";hp.frequency.value=180;const g=AC.createGain();g.gain.value=VBG;FX.connect(ws);ws.connect(hp);hp.connect(g);g.connect(MG);MG.disconnect();const cp=AC.createDynamicsCompressor();cp.threshold.value=-28;cp.knee.value=18;cp.ratio.value=5;cp.attack.value=.01;cp.release.value=.25;MG.connect(cp);cp.connect(AC.destination)}
+let VBD=3,VBG=.35;
+['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,()=>{if(AC&&AC.state!=="running")AC.resume().catch(()=>{})},{passive:true,capture:true}));
+function ac(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=0;const d=AC.createDelay(2),fb=AC.createGain(),lp=AC.createBiquadFilter();d.delayTime.value=.55;fb.gain.value=.4;lp.frequency.value=1800;d.connect(lp);lp.connect(fb);fb.connect(d);FX=AC.createGain();FX.connect(MG);FX.connect(d);d.connect(MG);MG.connect(AC.destination);if(MOB)vbass();SG=AC.createGain();SG.gain.value=svol;SG.connect(AC.destination)}AC.resume();return AC}
 function tone(f,t,d,ty,v,o,a){const s=AC.createOscillator(),g=AC.createGain();s.type=ty;s.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(g);g.connect(o);s.start(t);s.stop(t+d+.05)}
 function click(t,v){const b=AC.createBuffer(1,AC.sampleRate*.04,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type="highpass";f.frequency.value=2500;g.gain.value=v;s.connect(f);f.connect(g);g.connect(SG);s.start(t)}
 function sfx(n){if(!AC||!sxOn)return;const t=AC.currentTime;
@@ -486,8 +503,8 @@ else if(n==="open"){click(t,.4);[392,587,784,1175].forEach((f,i)=>tone(f,t+i*.09
 else if(n==="tick"){click(t,.35);tone(880,t,.12,"triangle",.08,SG,.003)}
 else if(n==="del"){tone(300,t,.35,"sine",.2,SG,.01);tone(200,t+.1,.45,"sine",.2,SG,.01)}}
 const CH=[[146.83,185,220,277.18],[123.47,146.83,185,220],[98,123.47,146.83,185],[110,164.81,185,277.18]];let ci=0,cc=CH[0];
-function chord(){if(!musicOn)return;const t=AC.currentTime;cc=CH[ci++%4];cc.forEach(f=>tone(f,t,9,"sine",.05,FX,2.5));tone(cc[0]/2,t,8,"sine",.12,FX,1.5);[0,1,2,3,2,1,3,2].forEach((n,i)=>{if(Math.random()>.2)tone(cc[n]*2,t+.6+i+Math.random()*.06,2.4,"triangle",.07,FX,.01)});mt.push(setTimeout(chord,8000))}
-function mel(){if(!musicOn)return;tone(cc[Math.random()*4|0]*4,AC.currentTime,3.5,"sine",.035,FX,.02);mt.push(setTimeout(mel,3000+Math.random()*4000))}
+function chord(){if(!musicOn)return;const t=AC.currentTime;cc=CH[ci++%4];cc.forEach(f=>{tone(f,t,9,"sine",.05,FX,2.5);if(MOB)tone(f*2,t,9,"sine",.06,FX,2.5)});tone(cc[0]/2,t,8,"sine",.12,FX,1.5);[0,1,2,3,2,1,3,2].forEach((n,i)=>{if(Math.random()>.2)tone(cc[n]*2,t+.6+i+Math.random()*.06,2.4,"triangle",.07*(MOB?1.6:1),FX,.01)});mt.push(setTimeout(chord,8000))}
+function mel(){if(!musicOn)return;tone(cc[Math.random()*4|0]*4,AC.currentTime,3.5,"sine",.035*(MOB?2:1),FX,.02);mt.push(setTimeout(mel,3000+Math.random()*4000))}
 function music(on){musicOn=on;try{localStorage.setItem("nuke_mu",on?"1":"0")}catch(e){}$("#mu").textContent=on?"♪ música":"♪ mudo";if(!AC)return;mt.forEach(clearTimeout);mt=[];const t=AC.currentTime;MG.gain.cancelScheduledValues(t);MG.gain.setValueAtTime(MG.gain.value,t);MG.gain.linearRampToValueAtTime(on?mvol:0,t+2);if(on)startTrack()}
 try{sxOn=localStorage.getItem("luck_sx")!=="0"}catch(e){}
 const sxl=()=>$("#sx").textContent=sxOn?"◉ sons":"○ sem sons";sxl();
@@ -573,9 +590,9 @@ for(let i=0;i<10;i++){const d=3.9+i*.18;click(t+d,.35);tone(1500+(i%3)*200,t+d,.
 tone(1568,t+6.2,1.2,"sine",.08,SG,.005)}
 function introMusic(){if(!musicOn||!AC)return;const t=AC.currentTime;
 IG=AC.createGain();IG.gain.setValueAtTime(0,t);IG.gain.linearRampToValueAtTime(.5,t+3);IG.connect(FX);
-[[55,"sine",.5],[82.41,"sine",.3],[110.4,"triangle",.12],[116.5,"sine",.06],[164.8,"triangle",.04]].forEach(([f,ty,v])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(IG);o.start(t);IO.push(o)});
+[[55,"sine",.5],[82.41,"sine",.3],[110.4,"triangle",.12],[116.5,"sine",.06],[164.8,"triangle",.04]].concat(MOB?[[220,"triangle",.2],[329.6,"triangle",.14],[440,"sine",.09],[659,"sine",.05]]:[]).forEach(([f,ty,v])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(IG);o.start(t);IO.push(o)});
 MG.gain.cancelScheduledValues(t);MG.gain.setValueAtTime(MG.gain.value,t);MG.gain.linearRampToValueAtTime(mvol,t+2);beat()}
-function beat(){if(!IG||!musicOn)return;const t=AC.currentTime;tone(52,t,.3,"sine",.9,IG,.01);tone(48,t+.24,.3,"sine",.6,IG,.01);if(Math.random()<.35)tone(932.33+Math.random()*3,t+.5,4,"sine",.03,IG,1.5);mt.push(setTimeout(beat,1500))}
+function beat(){if(!IG||!musicOn)return;const t=AC.currentTime;tone(52,t,.3,"sine",.9,IG,.01);tone(48,t+.24,.3,"sine",.6,IG,.01);if(MOB){tone(156,t,.18,"triangle",.5,IG,.004);tone(144,t+.24,.18,"triangle",.35,IG,.004)}if(Math.random()<.35)tone(932.33+Math.random()*3,t+.5,4,"sine",.03,IG,1.5);mt.push(setTimeout(beat,1500))}
 function introStop(){if(!IG)return;const t=AC.currentTime,g=IG,os=IO;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+1.5);os.forEach(o=>o.stop(t+1.6));IG=null;IO=[]}
 let DX=null,trk=0,pal=null,ff=0,fz=1;
 try{trk=+(localStorage.getItem('luck_trk')??0)||0;const L=JSON.parse(localStorage.getItem('luck_look')||'null');if(L){pal=L.pal;ff=L.ff||0;fz=L.fz||1}}catch(e){}
@@ -749,11 +766,13 @@ const US=()=>{try{return JSON.parse(localStorage.getItem("luck_users")||"[]")}ca
 const lgMsg=t=>{$("#er").textContent=t;const b=$("#go");b.classList.remove("shk");void b.offsetWidth;b.classList.add("shk")};
 document.querySelectorAll(".lgt button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll(".lgt button").forEach(x=>x.classList.toggle("on",x===b));$("#go").textContent=mode==="in"?"Entrar":"Criar conta";$("#nm").hidden=mode==="in";$("#er").textContent="";ac();sfx("tick")});
 async function enter(){ac();
-const em=$("#em").value.trim().toLowerCase(),pw=$("#pw").value,nm=$("#nm").value.trim(),go=$("#go");
+let em=$("#em").value.trim().toLowerCase();const pw=$("#pw").value,nm=$("#nm").value.trim(),go=$("#go");
 if(!EMR.test(em))return lgMsg("Digite um email válido.");
 if(!sb)return lgMsg("A conta não carregou. Recarregue a página.");
 let user=null;
-try{const ses=(await sb.auth.getSession()).data.session;
+if(mode==="rec"){if(pw.length<6)return lgMsg("A nova senha precisa ter pelo menos 6 caracteres.");go.disabled=true;
+try{const r=await sb.auth.updateUser({password:pw});if(r.error)throw r.error;user=r.data.user;em=user.email.toLowerCase()}catch(e){go.disabled=false;return lgMsg(trErr(e))}go.disabled=false;mode="in"}
+if(!user)try{const ses=(await sb.auth.getSession()).data.session;
 if(mode==="in"&&!pw&&ses&&ses.user.email.toLowerCase()===em)user=ses.user}catch(e){}
 if(!user){
 if(pw.length<6)return lgMsg("Digite sua senha (mínimo 6 caracteres).");
@@ -775,7 +794,7 @@ let ld=[];try{ld=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){}
 if(!ld.length&&!rm){try{const o=localStorage.getItem("nuke_fichas_v1");if(o)ld=JSON.parse(o)}catch(e){}}
 let pr;
 if(rm){D=Array.isArray(rm.fichas)?rm.fichas:[];pr=rm.profile||{};
-const st=rm.settings||{};try{[["look","luck_look"],["trk","luck_trk"],["vm","luck_vm"],["vs","luck_vs"],["th","luck_th"]].forEach(([k,l])=>{if(st[k]!=null)localStorage.setItem(l,st[k])});if(st.th)document.documentElement.dataset.theme=st.th}catch(e){}}
+const st=rm.settings||{};try{[["look","luck_look"],["trk","luck_trk"],["vm","luck_vm"],["vs","luck_vs"],["th","luck_th"]].forEach(([k,l])=>{if(st[k]!=null)localStorage.setItem(l,st[k])});if(st.th)document.documentElement.dataset.theme=st.th;liveSet(st)}catch(e){}}
 else{D=ld;pr=PR(em)}
 try{localStorage.setItem("luck_last",em)}catch(e){}
 prof=Object.assign({},pr,{n:pr.n||nm||(user.user_metadata&&user.user_metadata.n)||em.split("@")[0],bio:pr.bio||"",av:pr.av||""});
@@ -785,7 +804,13 @@ showPr();cur=null;open(D[0]&&D[0].id);sfx("open");$("#lg").classList.add("off");
 $("#go").onclick=enter;$("#em").onkeydown=e=>{if(e.key==="Enter")enter()};
 try{const l=localStorage.getItem("luck_last");if(l)$("#em").value=l}catch(e){}
 
-(async()=>{try{const ses=(await sb.auth.getSession()).data.session;if(ses){$("#em").value=ses.user.email;$("#pw").placeholder="Sessão ativa: pode deixar a senha em branco";$("#er").textContent=""}}catch(e){}})();
+$("#svp").onclick=async()=>{ac();saveLook();savePr();try{localStorage.setItem("luck_th",document.documentElement.dataset.theme||"")}catch(e){}
+toast("Salvando…");clearTimeout(pushT);await doPush();toast(dirty?"Sem conexão: salvo só neste aparelho":"Personalização salva na sua conta ✓");sfx("open")};
+$("#oc").onclick=async()=>{try{await sb.auth.signOut()}catch(e){}$("#lg").classList.remove("ses");$("#go").textContent=mode==="up"?"Criar conta":"Entrar";$("#em").value="";$("#pw").value=""};
+$("#fg").onclick=async()=>{ac();const em=$("#em").value.trim().toLowerCase();if(!EMR.test(em))return lgMsg("Digite seu email acima primeiro.");
+try{const web=/^https?:/.test(location.protocol)&&!/^(localhost|127\.)/.test(location.hostname);const r=await sb.auth.resetPasswordForEmail(em,web?{redirectTo:location.origin+location.pathname}:{});if(r.error)throw r.error;lgMsg("Se esse email tiver conta, enviamos um link para criar uma nova senha.")}catch(e){lgMsg(trErr(e))}};
+try{sb.auth.onAuthStateChange((ev,ses)=>{if(ev==="PASSWORD_RECOVERY"&&ses){mode="rec";$("#lg").classList.remove("ses");$("#em").value=ses.user.email;$("#pw").value="";$("#pw").placeholder="Digite sua NOVA senha";$("#pw").autocomplete="new-password";$("#go").textContent="Salvar nova senha";$("#nm").hidden=true;$("#er").textContent="Link confirmado. Escolha uma nova senha.";document.querySelectorAll(".lgt button").forEach(x=>x.classList.remove("on"))}})}catch(e){}
+(async()=>{try{const ses=(await sb.auth.getSession()).data.session;if(ses){$("#em").value=ses.user.email;$("#lg").classList.add("ses");$("#go").textContent="Entrar como "+ses.user.email;$("#er").textContent=""}}catch(e){}})();
 if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
