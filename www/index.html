@@ -47,6 +47,7 @@ main{flex:1;overflow:auto;height:100%;position:relative}
 .empty b{display:block;font-size:48px;color:var(--fg);margin-bottom:6px}
 .top{display:flex;gap:12px;align-items:center;margin-bottom:22px}
 .top .f{font-size:26px;font-weight:700;flex:1;min-width:0}
+.bk{flex:none;background:none;border:1px solid var(--bd);color:var(--fg);padding:9px 14px;font-size:18px;line-height:1;cursor:pointer}.bk:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}.mb{display:none}@media(max-width:720px){.dk{display:none}.mb{display:inline}}
 .del{background:none;border:1px solid var(--bd);padding:9px 12px;cursor:pointer;color:var(--mut)}.del:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .f{width:100%;background:var(--l1);border:1px solid var(--bd);padding:10px 12px;outline:none;border-radius:0}
 textarea.f{min-height:120px;resize:vertical}
@@ -420,11 +421,16 @@ return h+"</svg>"}
 function rowsHTML(s){return s.items.map((t,i)=>`<div class="row"><input class="f" data-sn="${i}" style="font-size:${fs(t.n)}px" value="${esc(t.n)}"><button data-a="m" data-i="${i}" ${t.v<=0?"disabled":""}>−</button><input class="f num" type="number" min="0" data-sv="${i}" value="${t.v}"><button data-a="p" data-i="${i}" ${used(s)>=s.total?"disabled":""}>+</button></div>`).join("")}
 function stHTML(f){const s=stOf(f);return `<section><h2>${H(f,"status")}</h2><div class="grid"><label><span>Pontos para distribuir</span><input class="f" type="number" min="0" data-st="total" value="${s.total}"></label><label><span>Setores (3 a 10)</span><div class="sec"><button data-a="sm" ${s.items.length<=3?"disabled":""}>−</button><b>${s.items.length}</b><button data-a="sp" ${s.items.length>=10?"disabled":""}>+</button></div></label></div><div class="rem"><span>Pontos restantes</span><b id="rem">${s.total-used(s)} / ${s.total}</b></div><div class="stw"><div id="rad">${radSVG(f)}</div><div id="rows">${rowsHTML(s)}</div></div></section>${skHTML(f)}`}
 function stAll(f){const s=stOf(f);$("#rows").innerHTML=rowsHTML(s);$("#rem").textContent=(s.total-used(s))+" / "+s.total;$("#rad").innerHTML=radSVG(f)}
+function goHome(){if(history.state&&history.state.f)history.back();else open(null)}
+try{history.replaceState(null,"")}catch(e){}
+addEventListener("popstate",()=>{if(cur&&!(history.state&&history.state.f))open(null)});
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#bk")){sfx("tick");goHome()}});
 function open(id,fresh){skEdit=false;setTimeout(applySpBg,0);
   cur=id;const f=D.find(x=>x.id===id);$("#side").classList.remove("open");list();
-  if(!f){$("#ed").innerHTML=`<div class="empty"><div><div class="logo" style="width:120px;height:120px;margin:0 auto 12px"></div>${prof.n?`<b style="font-size:20px">Olá, ${esc(prof.n)}</b>`:""}Crie sua primeira ficha em “Nova ficha +”.</div></div>`;return}
+  if(!f){$("#ed").innerHTML=`<div class="empty"><div><div class="logo" style="width:120px;height:120px;margin:0 auto 12px"></div>${prof.n?`<b style="font-size:20px">Olá, ${esc(prof.n)}</b>`:""}${D.length?`<span class="dk">Escolha uma ficha na lista ao lado ou crie uma em “Nova ficha +”.</span><span class="mb">Toque em “☰ Fichas” para escolher uma ficha ou criar uma nova.</span>`:`Crie sua primeira ficha em “Nova ficha +”.`}</div></div>`;return}
+  if(!(history.state&&history.state.f)){try{history.pushState({f:1},"")}catch(e){}}
   $("#ed").innerHTML=`<div class="wrap${fresh?" fresh":""}">
-  <div class="top"><input class="f" data-k="nome" placeholder="Nome do personagem" value="${esc(f.nome)}"><button class="del" id="del">Excluir</button></div>
+  <div class="top"><button class="bk" id="bk" type="button" title="Voltar ao início" aria-label="Voltar ao início">←</button><input class="f" data-k="nome" placeholder="Nome do personagem" value="${esc(f.nome)}"><button class="del" id="del">Excluir</button></div>
   <button id="shr" class="svbtn" title="Salvar a ficha em 2 imagens"><img class="sico" src="${SIC}" alt=""><span>Salvar ficha</span><i>⇪</i></button><div class="tabs"><button data-tab="A" class="on">Ficha</button><button data-tab="S">Status</button></div><div id="tA"><section><h2>${H(f,"info")}</h2><div class="grid">${INFO.map(([k,l])=>`<label><span>${l}</span><input class="f" data-k="${k}" value="${esc(f[k])}"></label>`).join("")}</div></section>
   <section><h2>${H(f,"fotos")}</h2><div class="ph">${f.fotos.map((s,i)=>`<div data-s="${i}" style="background-image:url(${s})"><button data-x="${i}">×</button></div>`).join("")}<label class="add">+<input type="file" accept="image/*" multiple hidden id="file"></label></div></section>
   ${TXT.map(([k,l,p])=>`<section><h2>${H(f,k)}</h2><textarea class="f" data-k="${k}" placeholder="${p}">${esc(f[k])}</textarea></section>`).join("")}${exHTML(f)}</div><div id="tS" hidden>${stHTML(f)}</div></div>`;
@@ -481,7 +487,7 @@ $("#ed").onclick=e=>{
   const s=e.target.closest("[data-s]");if(s){$("#lb img").src=f.fotos[+s.dataset.s];$("#lb").classList.add("on")}
   if(e.target.closest("#shr")){shareOpen();return}
   const dl=e.target.closest("#del");
-  if(dl){if(!dl.dataset.c){dl.dataset.c=1;dl.textContent="Confirmar exclusão?";dl.classList.add("arm");setTimeout(()=>{dl.dataset.c="";dl.textContent="Excluir";dl.classList.remove("arm")},3000)}else{D=D.filter(x=>x.id!==cur);save();sfx("del");open(D[0]&&D[0].id)}}
+  if(dl){if(!dl.dataset.c){dl.dataset.c=1;dl.textContent="Confirmar exclusão?";dl.classList.add("arm");setTimeout(()=>{dl.dataset.c="";dl.textContent="Excluir";dl.classList.remove("arm")},3000)}else{D=D.filter(x=>x.id!==cur);save();sfx("del");goHome()}}
 };
 $("#lb").onclick=()=>$("#lb").classList.remove("on","col");
 $("#th").onclick=()=>{const d=document.documentElement,l=getComputedStyle(d).getPropertyValue("--bg").trim()==="#000";d.dataset.theme=l?"light":"dark"};
@@ -800,7 +806,7 @@ try{localStorage.setItem("luck_last",em)}catch(e){}
 prof=Object.assign({},pr,{n:pr.n||nm||(user.user_metadata&&user.user_metadata.n)||em.split("@")[0],bio:pr.bio||"",av:pr.av||""});
 $("#pw").value="";
 if(!offline||rm){save();savePr()}
-showPr();cur=null;open(D[0]&&D[0].id);sfx("open");$("#lg").classList.add("off");$("#intro").classList.add("go");introSfx();introMusic()}
+showPr();cur=null;open(null);sfx("open");$("#lg").classList.add("off");$("#intro").classList.add("go");introSfx();introMusic()}
 $("#go").onclick=enter;$("#em").onkeydown=e=>{if(e.key==="Enter")enter()};
 try{const l=localStorage.getItem("luck_last");if(l)$("#em").value=l}catch(e){}
 
