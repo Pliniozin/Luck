@@ -18,7 +18,12 @@
     "productName": "Luck",
     "files": ["electron/**/*", "www/**/*", "package.json"],
     "icon": "build/icon.png",
-    "win": { "target": ["portable", "nsis"], "artifactName": "Luck-${version}-${arch}.${ext}" },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+    "win": { "target": ["portable", "nsis"] },
+    "portable": { "artifactName": "Luck-Portatil-${version}.exe" },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Luck-Instalador-${version}.exe"
+    }
   }
 }
